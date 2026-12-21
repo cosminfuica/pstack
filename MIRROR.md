@@ -1,4 +1,6 @@
-# Syncing this mirror
+# Upstream mirror procedure
+
+**Do not run this procedure on the OmO fork.** The instructions below describe how `backnotprop/pstack` maintains its mirror. In this fork, review changes from `upstream/main` selectively. Preserve OmO's routing, keep model choices out of skills, and run `bun tests/omo.mjs` after each import.
 
 This repo mirrors [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) and adds its own edits: the top of `README.md` and harness-neutral rewrites in some skills.
 

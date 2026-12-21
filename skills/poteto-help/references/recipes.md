@@ -1,6 +1,6 @@
 # Prompts worth copying
 
-Swap in the real paths, skills, and done checks. Informal wording works.
+Swap in real paths, skills and done checks. In these examples `/name` denotes a skill. In OmO use `$` plus the frontmatter name. Use `$pstack-teach`, `$pstack-tdd` and `$pstack-create-verification-skill` for those three skills.
 
 ## Understand
 
@@ -44,8 +44,8 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 
 ## Away and back
 
-- `/poteto-mode im going to bed. <goal> in a fresh worktree off <base>. done means <checks>. keep a decision log. don't ask me before committing. /loop until done. if you're truly stuck after a few hours, stop and write up why.`
-- `/show-me-your-work catch me up on what you did last night.` Read its Attention section first.
+- `$poteto-mode <goal> in a fresh worktree off <base>. Done means <checks>. Keep a decision log. You may commit. If blocked, record why.`
+- `$show-me-your-work catch me up on what you did last night.`
 - `/ketchup` catches you up on this chat since your last message and lists every call that waits on you.
 - `/poteto-mode full autopilot on this queue. each item is independent.`
 - `/poteto-mode autopilot these changes, but don't merge. i'll land them.`
