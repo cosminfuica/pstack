@@ -1,8 +1,19 @@
-# pstack for OmO
+# pstack for Codex and OmO
+
+## Install in Codex
+
+Use a recent Codex CLI and Node.js 18 or later.
+
+```sh
+codex plugin marketplace add cosminfuica/pstack --ref main
+codex plugin add pstack@pstack
+```
+
+Review the [prompt hook](.codex-plugin/poteto.mjs) in Codex and trust it to enable Poteto on each prompt. Start a new chat. See the [Codex guide](docs/harness/codex.md) for migration, updates, and verification.
+
+## Install in OmO
 
 Poteto's engineering playbooks, packaged for OmO. The [extension](extensions/pstack.js) supplies the [Poteto instructions](skills/poteto-mode/SKILL.md) as part of the system prompt on every turn, including after context compaction. No separate wrapper, model setup or `AGENTS.md` rule is required.
-
-## Install
 
 Already using pstack? [Migrate the old installation first](docs/harness/omo.md#replace-an-older-installation).
 
@@ -18,7 +29,7 @@ The export writes duplicate rows after a retry. Reproduce it, fix it, and verify
 
 Substantial tasks use the matching [playbook](skills/poteto-mode/playbooks/). Simple questions and small edits skip the full process. To use one skill directly, start a prompt with its name, for example `$how Where does the export retry?`
 
-## What runs
+## What runs in OmO
 
 - OmO keeps control of the workflow, approvals, models, effort and fallback. [Delegation](skills/poteto-mode/delegation.md) uses available categories or registered agents, not a pstack model list.
 - Only the short routing instructions load on every turn. Detailed playbooks and [skills](skills/) load on demand. Worker sessions receive [a smaller brief](skills/poteto-mode/worker.md).
