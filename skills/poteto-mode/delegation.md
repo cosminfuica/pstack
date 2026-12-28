@@ -51,6 +51,6 @@ On either host, report unavailable routes. If a local pass is permitted, label i
 
 ## Hand off and collect
 
-Give each worker the absolute path to [worker.md](worker.md), goal, inputs, scope, write boundaries, relevant skill or playbook path, acceptance checks and expected evidence. Include the exact base and any necessary uncommitted changes. Follow the tool's completion notifications. Verify the result before relying on it.
+Give each worker the absolute path to [worker.md](worker.md), goal, inputs, scope, write boundaries, relevant skill or playbook path, acceptance checks and expected evidence. For each decision it owns, pair the decision with the matching absolute `SKILL.md` path from [the index](principles.md). Resolve paths on the worker's host. Include the exact base and only the uncommitted changes it needs. Follow the tool's completion notifications. Verify the result before relying on it.
 
 When T3 reports `executedModel` on completion, flag any difference from the requested target. Do not poll or relaunch the task.

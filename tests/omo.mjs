@@ -23,8 +23,9 @@ using provider = Bun.serve({
   hostname: "127.0.0.1",
   port: 0,
   async fetch(request) {
-    const { messages } = await request.json();
-    requests.push(messages);
+    const body = await request.json();
+    assert(body && typeof body === "object" && "messages" in body && Array.isArray(body.messages));
+    requests.push(body.messages);
     const reply = {
       id: "local",
       object: "chat.completion.chunk",
@@ -86,6 +87,7 @@ const loaded = new Map();
 for (const command of commands) {
   if (command.source === "skill") loaded.set(command.name, command.filePath);
 }
+const principles = [];
 for (const file of new Bun.Glob("skills/*/SKILL.md").scanSync({ cwd: root })) {
   const path = join(root, file);
   const [, yaml] = (await Bun.file(path).text()).split(/^---\r?$/m);
@@ -93,8 +95,16 @@ for (const file of new Bun.Glob("skills/*/SKILL.md").scanSync({ cwd: root })) {
   const meta = Bun.YAML.parse(yaml);
   assert(meta && typeof meta === "object" && "name" in meta && typeof meta.name === "string", path);
   assert.equal(loaded.get(`skill:${meta.name}`), path);
+  if (file.startsWith("skills/principle-")) {
+    assert("disable-model-invocation" in meta && meta["disable-model-invocation"] === true, path);
+    principles.push(path);
+  }
 }
-const path = join(root, "skills/poteto-mode/SKILL.md");
+const mode = join(root, "skills/poteto-mode");
+const index = await Bun.file(join(mode, "principles.md")).text();
+const links = Array.from(index.matchAll(/\]\(([^)]+)\)/g), match => resolve(mode, match[1]));
+assert.deepEqual(links.sort(), principles.sort(), "Route every installed principle exactly once");
+const path = join(mode, "SKILL.md");
 const [, , body] = (await Bun.file(path).text()).split(/^---\r?$/m);
 assert(body);
 
