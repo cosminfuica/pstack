@@ -10,7 +10,7 @@ When the task matches no playbook, design one. The deliverable before any code i
 
 ## Start
 
-Read the relevant `../principle-*/SKILL.md` files. Add the phases below to the active OmO checklist.
+Use the [principle index](../poteto-mode/principles.md) for each decision. Add the phases below to the active checklist.
 
 ## Phase A: Frame
 

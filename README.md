@@ -31,7 +31,7 @@ Substantial tasks use the matching [playbook](skills/poteto-mode/playbooks/). Si
 
 ## What runs in OmO
 
-- OmO keeps control of the workflow, approvals, models, effort and fallback. [Delegation](skills/poteto-mode/delegation.md) uses available categories or registered agents, not a pstack model list.
+- [Delegation](skills/poteto-mode/delegation.md) uses OmO's registered agents and categories. When [T3 Code](docs/harness/omo.md#check-delegation-in-t3-code) requires its own dispatcher, Poteto passes the model and effort that OmO resolves for the assignment.
 - Only the short routing instructions load on every turn. Detailed playbooks and [skills](skills/) load on demand. Worker sessions receive [a smaller brief](skills/poteto-mode/worker.md).
 - The extension reads its own bundled instructions. It doesn't write settings, change compaction or contact a service. Installing just the Markdown files skips the extension.
 

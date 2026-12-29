@@ -31,6 +31,16 @@ OmO keeps the first match for duplicate skill names. To coexist with other skill
 
 If the package is listed but the instructions are absent, check for disabled extensions, a package filter or project trust restrictions. Copying `skills/` alone or running with extensions disabled cannot provide persistence.
 
+## Check delegation in T3 Code
+
+1. Start a new T3 thread with the OmO provider. Choose a parent model that differs from your OmO `explore` route.
+2. Ask: `Use Poteto. Delegate one read-only exploration of this repository. Name the entry point and cite the file.`
+3. Check the completed child's model and thinking level against `explore`, not against the parent. Two routes can intentionally use the same model.
+
+T3's `research` role alone inherits the parent's model. When T3 requires `delegate_task`, the [routing helper](../../skills/poteto-mode/scripts/t3-targets.mjs) asks `omo` on your path for `omo.modelRouting.resolve` in the project directory. It sends no prompt. It returns targets only for models and effort levels advertised on the current T3 provider instance. If a target is missing, check the OmO version, project settings and T3 catalog.
+
+T3 still owns the child thread, isolation and completion. A T3 child gets the assigned brief, not the native agent's system prompt or fallback chain. Outside T3, native OmO `task` handles those directly.
+
 ## What survives compaction
 
 OmO discovers `extensions/` and `skills/` at the package root. The `before_agent_start` hook appends the bundled router to the current system prompt. It does not depend on the summary retaining a previous skill read. A worker session gets `worker.md` instead. For hosts that don't mark child sessions as workers, the parent also supplies that file in the brief.
@@ -43,6 +53,7 @@ With OmO and Bun on your path, run this from the checkout:
 
 ```sh
 bun tests/omo.mjs
+bun tests/t3.mjs
 ```
 
-The check installs the checkout in a temporary home. It uses OmO's RPC interface and a loopback model fixture. It verifies that compaction removed the original skill request and that the next provider request still contains the installed router exactly once. No account or model configuration is needed.
+The first check installs the checkout in a temporary home. It uses OmO's RPC interface and a loopback model fixture. It verifies that compaction removed the original skill request and that the next provider request still contains the installed router exactly once. The second check uses OmO's resolver with a test catalog to check T3 targets. Neither needs an account.

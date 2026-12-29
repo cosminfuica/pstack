@@ -1,8 +1,8 @@
 # Steer with principle names
 
-pstack ships 24 principles as individual skills. `/poteto-mode` reads their index at the start of every multi-step task, applies the ones the task triggers, and names each applied principle in its reply along with the decision it changed.
+pstack ships 24 principles as individual skills. Poteto uses a [decision index](../../skills/poteto-mode/principles.md) to find which files to read before acting. Simple questions and mechanical edits skip the index.
 
-You don't invoke principles. You use their names to steer. Each name points at a complete rule the agent has already read, so one phrase redirects the work more precisely than a paragraph of instructions.
+You don't need to name a principle. For example, a bug starts with diagnosis. If the agent discovers a retry can write the same record twice, it also reads the rule for idempotent operations. A worker gets the paths for its own decisions, not the parent's reading list.
 
 ## Steering in practice
 
@@ -24,7 +24,7 @@ Say two parallel attempts are about to write to the same branch:
 separate before serializing shared state. give each attempt its own worktree, no locks.
 ```
 
-Each phrase lands because the rule behind it is specific. The agent still has to say, in its reply, which decision the rule changed. A principle citation with no decision behind it means the agent named the rule without applying it.
+To check a run, look for reads of the linked `SKILL.md` files before the relevant decisions. A name in a reply isn't evidence that the agent read the rule.
 
 ## The 24, briefly
 
